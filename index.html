@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Blast Elemental - 2D ブロックパズルゲーム</title>
+    <meta name="description" content="Block Blastに爆弾・雷・氷などのエレメントブロックやスキル、フィーバーモードを追加した爽快2Dパズルゲーム">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- ヘッダー：スコア & ハイスコア -->
+        <header class="header">
+            <div class="score-box">
+                <span class="score-label">SCORE</span>
+                <span id="score-val" class="score-value">0</span>
+            </div>
+            <div class="score-box" style="text-align: right;">
+                <span class="score-label">BEST</span>
+                <span id="high-score-val" class="score-value high-score-val">0</span>
+            </div>
+        </header>
+
+        <!-- フィーバーゲージ -->
+        <div id="fever-container" class="fever-container">
+            <span class="fever-label">🔥 FEVER</span>
+            <div class="fever-bar-bg">
+                <div id="fever-bar-fill" class="fever-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- スキルボタンバー -->
+        <div class="skills-bar">
+            <button id="btn-rotate" class="skill-btn" title="手札のピースを90度回転">
+                🔄 回転 <span id="rotate-count" class="badge">3</span>
+            </button>
+            <button id="btn-hammer" class="skill-btn" title="盤面の1マスを壊す">
+                🔨 ハンマー <span id="hammer-count" class="badge">2</span>
+            </button>
+            <button id="btn-reroll" class="skill-btn" title="手札を新しく引き直す">
+                🎲 リトライ <span id="reroll-count" class="badge">2</span>
+            </button>
+        </div>
+
+        <!-- ステータス案内 -->
+        <div id="status-text" class="status-bar">ピースをドラッグして盤面に置いてね！</div>
+
+        <!-- キャンバス領域 & アナウンスバナー -->
+        <div class="canvas-wrapper">
+            <canvas id="game-canvas"></canvas>
+            <div id="combo-banner" class="combo-banner hidden">COMBO x2!</div>
+        </div>
+
+        <!-- ゲームオーバーダイアログ -->
+        <div id="game-over-modal" class="modal-overlay hidden">
+            <div class="modal-card">
+                <h2 class="modal-title">GAME OVER</h2>
+                <p class="modal-score-label">FINAL SCORE</p>
+                <div id="final-score" class="modal-score-val">0</div>
+                <button id="btn-restart" class="btn-primary">もう一度プレイ 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ES6 モジュールゲームスクリプト -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
